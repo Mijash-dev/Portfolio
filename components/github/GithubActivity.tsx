@@ -15,6 +15,7 @@ export function GithubActivity({ data }: Props) {
           <div className="md:col-span-2">
             <h2 className="text-lg font-semibold">GitHub Activity</h2>
             <div className="mt-4 flex items-center gap-4">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={data.user.avatarUrl} alt={data.user.login} className="h-12 w-12 rounded-full" />
               <div>
                 <div className="text-sm font-semibold">@{data.user.login}</div>
