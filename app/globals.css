@@ -1,0 +1,13 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; }
+body { @apply bg-[#f3f5f7] text-zinc-900 antialiased dark:bg-[#0d0e10] dark:text-zinc-100; }
+::selection { @apply bg-blue-200 text-zinc-950; }
+.grid-bg { background-image: linear-gradient(to right, rgb(113 113 122 / .07) 1px, transparent 1px), linear-gradient(to bottom, rgb(113 113 122 / .07) 1px, transparent 1px); background-size: 42px 42px; }
+.dark .grid-bg { background-image: linear-gradient(to right, rgb(161 161 170 / .08) 1px, transparent 1px), linear-gradient(to bottom, rgb(161 161 170 / .08) 1px, transparent 1px); }
+.section { @apply mx-auto max-w-6xl px-5 py-24 sm:px-8 lg:py-32; }
+.eyebrow { @apply mb-4 text-xs font-semibold uppercase tracking-[.18em] text-zinc-500 dark:text-zinc-400; }
+.section-title { @apply text-3xl font-semibold tracking-[-.04em] sm:text-4xl; }
+.muted { @apply text-zinc-600 dark:text-zinc-400; }

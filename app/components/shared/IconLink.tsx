@@ -1,0 +1,2 @@
+interface IconLinkProps { href: string; label: string; children: React.ReactNode; }
+export function IconLink({ href, label, children }: IconLinkProps) { return <a href={href} aria-label={label} className="grid size-10 place-items-center rounded-full border border-zinc-200 bg-white text-zinc-600 transition hover:-translate-y-0.5 hover:border-zinc-300 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">{children}</a>; }
