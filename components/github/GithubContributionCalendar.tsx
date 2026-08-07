@@ -130,12 +130,12 @@ export function GithubContributionCalendar({
   };
 
   return (
-    <div className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-card dark:border-[#2f333d] dark:bg-[#17181d]">
+    <div className="w-full max-w-full overflow-hidden rounded-2xl border border-zinc-200 bg-white p-4 shadow-card dark:border-[#2f333d] dark:bg-[#17181d] sm:p-6">
       <GithubStats user={user} totalStars={totalStars} />
       {contributions && recentWeeks.length ? (
         <>
           <div
-            className={"mt-7 " + (scrollable ? "overflow-x-auto overflow-y-hidden scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" : "")}
+            className={"mt-7 w-full max-w-full " + (scrollable ? "overflow-x-auto overflow-y-hidden scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" : "")}
             style={scrollable ? { touchAction: "pan-x", WebkitOverflowScrolling: "touch" } : undefined}
             onWheel={scrollable ? (event) => {
               if (Math.abs(event.deltaX) < Math.abs(event.deltaY)) {
@@ -144,9 +144,9 @@ export function GithubContributionCalendar({
             } : undefined}
           >
             {/* inner container uses min-width to ensure the grid fills horizontally and allows scrolling when needed */}
-            <div className="w-full">
+            <div className="w-full min-w-0">
               {/* Month labels - align to week columns. Each label occupies (cellSize) width — gaps are handled by the container spacing */}
-              <div className="flex pl-9 text-xs text-zinc-500" style={{ gap: `${gap}px`, minWidth: `${gridInnerMinWidth}px` }}>
+              <div className="flex min-w-max pl-9 text-xs text-zinc-500" style={{ gap: `${gap}px` }}>
                 {monthLabels.map((label, index) => (
                   <span key={`${label}-${index}`} style={{ width: `${cellSize}px`, textAlign: "left" }}>
                     {label}
@@ -173,7 +173,7 @@ export function GithubContributionCalendar({
                   </div>
                 </div>
 
-                <div className="grid w-max grid-flow-col grid-rows-7" style={gridStyle}>
+                <div className="grid min-w-max grid-flow-col grid-rows-7" style={gridStyle}>
                   {recentWeeks.flat().map((day, index) => renderCell(day, index))}
                 </div>
               </div>

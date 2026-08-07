@@ -45,56 +45,56 @@ export function GithubStatistics({ user, repositories, contributions, totalStars
   const followers = useCountUp(user.followers);
 
   return (
-    <div className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-card dark:border-zinc-800 dark:bg-[#0f1113]">
+    <div className="w-full max-w-full overflow-hidden rounded-2xl border border-zinc-200 bg-white p-5 shadow-card dark:border-zinc-800 dark:bg-[#0f1113] sm:p-6">
       <h3 className="text-sm font-semibold">GitHub Statistics</h3>
-      <div className="mt-4 grid grid-cols-2 gap-4">
-        <div className="flex items-start gap-3">
-          <div className="rounded-md bg-gradient-to-br from-blue-100 to-blue-300 p-2"><Star size={18} className="text-blue-700"/></div>
-          <div>
+      <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div className="flex min-w-0 items-start gap-3">
+          <div className="shrink-0 rounded-md bg-gradient-to-br from-blue-100 to-blue-300 p-2"><Star size={18} className="text-blue-700"/></div>
+          <div className="min-w-0">
             <div className="text-xs text-zinc-500">Total Stars</div>
             <div className="text-lg font-semibold">{stars}</div>
           </div>
         </div>
 
-        <div className="flex items-start gap-3">
-          <div className="rounded-md bg-gradient-to-br from-blue-100 to-blue-300 p-2"><Activity size={18} className="text-blue-700"/></div>
-          <div>
+        <div className="flex min-w-0 items-start gap-3">
+          <div className="shrink-0 rounded-md bg-gradient-to-br from-blue-100 to-blue-300 p-2"><Activity size={18} className="text-blue-700"/></div>
+          <div className="min-w-0">
             <div className="text-xs text-zinc-500">Contributions (last 12 months)</div>
             <div className="text-lg font-semibold">{contribs}</div>
           </div>
         </div>
 
-        <div className="flex items-start gap-3">
-          <div className="rounded-md bg-gradient-to-br from-blue-100 to-blue-300 p-2"><Users size={18} className="text-blue-700"/></div>
-          <div>
+        <div className="flex min-w-0 items-start gap-3">
+          <div className="shrink-0 rounded-md bg-gradient-to-br from-blue-100 to-blue-300 p-2"><Users size={18} className="text-blue-700"/></div>
+          <div className="min-w-0">
             <div className="text-xs text-zinc-500">Followers</div>
             <div className="text-lg font-semibold">{followers}</div>
           </div>
         </div>
 
-        <div className="flex items-start gap-3">
-          <div className="rounded-md bg-gradient-to-br from-blue-100 to-blue-300 p-2"><GitFork size={18} className="text-blue-700"/></div>
-          <div>
+        <div className="flex min-w-0 items-start gap-3">
+          <div className="shrink-0 rounded-md bg-gradient-to-br from-blue-100 to-blue-300 p-2"><GitFork size={18} className="text-blue-700"/></div>
+          <div className="min-w-0">
             <div className="text-xs text-zinc-500">Total Forks</div>
             <div className="text-lg font-semibold">{totalForks}</div>
           </div>
         </div>
       </div>
 
-      <div className="mt-6 grid grid-cols-2 gap-4 text-xs text-zinc-500">
-        <div>
+      <div className="mt-6 grid grid-cols-1 gap-4 text-xs text-zinc-500 sm:grid-cols-2">
+        <div className="min-w-0">
           <div className="text-[11px]">Public Repositories</div>
           <div className="text-sm font-medium">{reposCount}</div>
         </div>
-        <div>
+        <div className="min-w-0">
           <div className="text-[11px]">Latest Commit</div>
           <div className="text-sm font-medium">{latestCommit ? new Intl.DateTimeFormat('en', { month: 'short', day: 'numeric', year: 'numeric' }).format(latestCommit) : 'N/A'}</div>
         </div>
-        <div>
+        <div className="min-w-0">
           <div className="text-[11px]">Longest Streak</div>
           <div className="text-sm font-medium">{longestStreak} days</div>
         </div>
-        <div>
+        <div className="min-w-0">
           <div className="text-[11px]">Joined GitHub</div>
           <div className="text-sm font-medium">{user.login}</div>
         </div>
