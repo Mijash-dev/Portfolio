@@ -18,11 +18,11 @@ interface GithubContributionCalendarProps {
 type CalendarCell = ContributionDay | null;
 
 const levelClass = [
-  "bg-zinc-100 border border-zinc-200/80 dark:bg-[#2B2F36] dark:border-[#3A3F47]",
-  "bg-blue-100 dark:bg-[#1F3B6A]",
-  "bg-blue-300 dark:bg-[#3266D7]",
-  "bg-blue-500 dark:bg-[#4D83FF]",
-  "bg-blue-700 dark:bg-[#76A3FF]",
+  "bg-[#F3F4F6] border border-zinc-200/80 dark:bg-[#25272B] dark:border-[#2f333a]",
+  "bg-[#D1FAE5] dark:bg-[#123B2E]",
+  "bg-[#6EE7B7] dark:bg-[#167A5B]",
+  "bg-[#10B981] dark:bg-[#22A879]",
+  "bg-[#047857] dark:bg-[#6EE7B7]",
 ];
 
 function toDateKey(date: Date) {
@@ -104,16 +104,23 @@ export function GithubContributionCalendar({
         : "",
     );
 
-  const columnWidth = cellSize; // width of each week column cell
-  const totalColumns = Math.max(0, recentWeeks.length);
-  // total grid width accounts for gaps between columns: (columns * cellSize) + (max(0, columns - 1) * gap)
-  const gridInnerMinWidth = totalColumns > 0 ? totalColumns * columnWidth + Math.max(0, totalColumns - 1) * gap : 0;
-  const gridStyle = { gridAutoColumns: `${cellSize}px`, gridTemplateRows: `repeat(7, ${cellSize}px)`, gap: `${gap}px`, minWidth: `${gridInnerMinWidth}px` };
+  const minColumnSize = `${cellSize}px`;
+  const gridStyle = {
+    gridAutoColumns: `minmax(${minColumnSize}, 1fr)`,
+    gridAutoRows: `${cellSize}px`,
+    gap: `${gap}px`,
+  };
+  const labelStyle = {
+    display: 'grid',
+    gridAutoFlow: 'column' as const,
+    gridAutoColumns: `minmax(${minColumnSize}, 1fr)`,
+    gap: `${gap}px`,
+  };
   const weekLabelHeight = cellSize * 7 + gap * 6;
 
   // helper to render intensity squares
   const renderCell = (day: ContributionDay | null, index: number) => {
-    if (!day) return <span key={`empty-${index}`} className="rounded-[6px] border border-zinc-200/70 bg-zinc-100 dark:border-[#3A3F47] dark:bg-[#2B2F36]" style={{ width: cellSize, height: cellSize }} />;
+    if (!day) return <span key={`empty-${index}`} className="h-full w-full rounded-[6px] border border-zinc-200/70 bg-zinc-100 dark:border-[#3A3F47] dark:bg-[#2B2F36]" />;
     const color = levelClass[day.level] ?? levelClass[0];
     return (
       <motion.span
@@ -123,14 +130,13 @@ export function GithubContributionCalendar({
         whileHover={{ scale: 1.08 }}
         transition={{ duration: 0.15, delay: Math.min(index * 0.012, 0.6) }}
         title={`${day.date}: ${day.count} contributions`}
-        className={`rounded-[6px] ${color} inline-block cursor-pointer transition-all duration-150`}
-        style={{ width: cellSize, height: cellSize }}
+        className={`h-full w-full rounded-[6px] ${color} block cursor-pointer transition-all duration-150`}
       />
     );
   };
 
   return (
-    <div className="w-full max-w-full overflow-hidden rounded-2xl border border-zinc-200 bg-white p-4 shadow-card dark:border-[#2f333d] dark:bg-[#17181d] sm:p-6">
+    <div className="w-full max-w-full overflow-hidden rounded-2xl border border-zinc-200 bg-white p-4 shadow-card dark:border-[#2f333d] dark:bg-[#17181d] sm:p-5">
       <GithubStats user={user} totalStars={totalStars} />
       {contributions && recentWeeks.length ? (
         <>
@@ -143,18 +149,17 @@ export function GithubContributionCalendar({
               }
             } : undefined}
           >
-            {/* inner container uses min-width to ensure the grid fills horizontally and allows scrolling when needed */}
             <div className="w-full min-w-0">
               {/* Month labels - align to week columns. Each label occupies (cellSize) width — gaps are handled by the container spacing */}
-              <div className="flex min-w-max pl-9 text-xs text-zinc-500" style={{ gap: `${gap}px` }}>
+              <div className="min-w-full pl-9 text-xs text-zinc-500" style={labelStyle}>
                 {monthLabels.map((label, index) => (
-                  <span key={`${label}-${index}`} style={{ width: `${cellSize}px`, textAlign: "left" }}>
+                  <span key={`${label}-${index}`} className="truncate" style={{ minWidth: `${cellSize}px`, textAlign: "left" }}>
                     {label}
                   </span>
                 ))}
               </div>
 
-              <div className="mt-2 flex gap-2">
+              <div className="mt-2 flex min-w-0 gap-2">
                 <div className="flex w-7 shrink-0 flex-col justify-between py-0.5 text-[10px] text-zinc-500" style={{ height: weekLabelHeight }}>
                   {/* responsive weekday labels: compact on small screens, full weekdays on larger */}
                   <div className="block md:hidden">
@@ -173,7 +178,7 @@ export function GithubContributionCalendar({
                   </div>
                 </div>
 
-                <div className="grid min-w-max grid-flow-col grid-rows-7" style={gridStyle}>
+                <div className="grid min-w-0 flex-1 grid-flow-col grid-rows-7" style={gridStyle}>
                   {recentWeeks.flat().map((day, index) => renderCell(day, index))}
                 </div>
               </div>

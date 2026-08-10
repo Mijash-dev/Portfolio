@@ -45,7 +45,7 @@ export function GithubStatistics({ user, repositories, contributions, totalStars
   const followers = useCountUp(user.followers);
 
   return (
-    <div className="w-full max-w-full overflow-hidden rounded-2xl border border-zinc-200 bg-white p-5 shadow-card dark:border-zinc-800 dark:bg-[#0f1113] sm:p-6">
+    <div className="w-full max-w-full overflow-hidden rounded-2xl border border-zinc-200 bg-white p-5 shadow-card dark:border-zinc-800 dark:bg-[#0f1113] sm:p-5">
       <h3 className="text-sm font-semibold">GitHub Statistics</h3>
       <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div className="flex min-w-0 items-start gap-3">
